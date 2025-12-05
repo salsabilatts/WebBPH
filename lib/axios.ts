@@ -1,10 +1,7 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: "https://apihomecare.teknisiai.cloud/api/v1",
-  headers: {
-    "Content-Type": "application/json",
-  },
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
 });
 
 // auto tambah Authorization: Bearer <token>
