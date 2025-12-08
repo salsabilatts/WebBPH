@@ -6,10 +6,16 @@ import { PatientsAPI } from "./api";
 export interface Patient {
     id: number;
     name: string;
-    date_of_birth: string;
+    // API sometimes returns `date_of_birth` and other places use `dob`.
+    date_of_birth?: string;
+    dob?: string;
     gender: string;
-    relation: string;
-    address: string;
+    relation?: string;
+    // address vs address_detail used in different components
+    address?: string;
+    address_detail?: string;
+    // optional medical history / notes
+    medical_history?: string;
     notes?: string;
 }
 

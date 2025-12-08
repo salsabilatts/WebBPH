@@ -3,8 +3,8 @@
 import { use, useEffect, useState } from "react";
 import { api } from "@/lib/axios";
 
-export default function BookingPage({ params }: any) {
-  const { id: serviceId } = use(params);
+export default function BookingPage({ params }: { params: { id: string } }) {
+  const serviceId = params.id;
 
   const [patients, setPatients] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);

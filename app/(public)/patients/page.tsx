@@ -35,7 +35,7 @@ export default function PatientsPage() {
 
                 <h3 className="font-semibold text-lg">{p.name}</h3>
                 <p className="text-sm text-slate-500 mb-3">
-                  Born: {new Date(p.date_of_birth).toLocaleDateString()}
+                  Born: {p?.date_of_birth ? new Date(p.date_of_birth).toLocaleDateString() : "-"}
                 </p>
 
                 <p className="text-sm text-slate-600 line-clamp-2">{p.address}</p>

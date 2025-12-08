@@ -5,9 +5,8 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/axios";
 
 export default function OrderDetail({ params }: any) {
-  const { id } = use(params);
+  const { id } = use(params) as any;
   const [order, setOrder] = useState<any>(null);
-  const scheduleDate = order ? new Date(order.schedule_start) : null;
 
 
   useEffect(() => {
@@ -15,6 +14,9 @@ export default function OrderDetail({ params }: any) {
   }, [id]);
 
   if (!order) return <p className="p-10 text-center">Loading...</p>;
+
+  // Compute scheduleDate after we know `order` is available to keep types narrow
+  const scheduleDate = order.schedule_start ? new Date(order.schedule_start) : null;
 
   return (
     <div className="max-w-4xl mx-auto px-6 py-6 space-y-6">
@@ -28,8 +30,8 @@ export default function OrderDetail({ params }: any) {
 
       {/* ───── Jadwal ───── */}
       <Box title="Jadwal Layanan">
-        <Row label="Tanggal" value={order.schedule_start.split("T")[0]} />
-        <Row label="Jam" value={scheduleDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} />
+        <Row label="Tanggal" value={order.schedule_start ? order.schedule_start.split("T")[0] : "-"} />
+        <Row label="Jam" value={scheduleDate ? scheduleDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "-"} />
     </Box>
 
       {/* ───── Pasien ───── */}
